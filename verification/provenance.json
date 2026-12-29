@@ -22,7 +22,7 @@
     "MANIFEST.in": "26636ae7d85e9432875cd4e5e9d609785ec60601e945d4f1d89f22d69e5fa04a",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE.md": "564a0bff0f7604065ffd8daea37211459e4d3c617de287a070aa230bea358c7d",
-    "README.md": "ef0e6725f134659ba7a9184b04a7efbb9a4a4fbe3709d378a0cf3e68b79ed865"
+    "README.md": "268b71fed01da581477526aae00e337ac044f5c1fff7a9e3b4c3b7356e2e0236"
   },
   "harness_sha256": {
     "verification/verify.py": "f73b5aa9d9042492e9650014ef259acffe38e5aeab61ef9437275c8cd1bcdb9e",

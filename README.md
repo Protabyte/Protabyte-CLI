@@ -2,7 +2,30 @@
 
 Check a local copy of the [Protabyte Specification for Autonomous Systems](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/796b977cbb2a98748a2205a909eee4e9adcaa6d9), validate a JSON record against one of its seven schemas, or inspect the clauses of a specification.
 
-**Source candidate 0.1.0rc1 · Python 3.12 · POSIX.** Run it from source. The commands read local files, produce JSON and make no network requests. They never execute a specification. Every structured response includes `"conformance_assessed": false`.
+**[Source prerelease 0.1.0rc1](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc1) · Python 3.12 · POSIX.** Run it from source. The commands read local files, produce JSON and make no network requests. They never execute a specification. Every structured response includes `"conformance_assessed": false`.
+
+## Download and verify the source archive
+
+Save the [source archive](https://github.com/Protabyte/Protabyte-CLI/releases/download/0.1.0rc1/Protabyte-CLI-0.1.0rc1.tar.gz) and [SHA-256 checksum](https://github.com/Protabyte/Protabyte-CLI/releases/download/0.1.0rc1/Protabyte-CLI-0.1.0rc1.tar.gz.sha256) in the same empty directory, or run these commands there. GitHub’s automatic “Source code” downloads have different checksums.
+
+```sh
+base=https://github.com/Protabyte/Protabyte-CLI/releases/download/0.1.0rc1
+curl -fLO "$base/Protabyte-CLI-0.1.0rc1.tar.gz" &&
+  curl -fLO "$base/Protabyte-CLI-0.1.0rc1.tar.gz.sha256"
+```
+
+The expected archive SHA-256 is `db5d4fd0d915086f077fd3a95ff0f293c123b14088b64894c354a618a816f4be`.
+
+From that directory, check the archive before extracting it, then verify the files against the included manifest.
+
+```sh
+shasum -a 256 -c Protabyte-CLI-0.1.0rc1.tar.gz.sha256 &&
+  tar -xzf Protabyte-CLI-0.1.0rc1.tar.gz &&
+  cd Protabyte-CLI-0.1.0rc1 &&
+  shasum -a 256 -c manifest.sha256
+```
+
+Expect `Protabyte-CLI-0.1.0rc1.tar.gz: OK` followed by `OK` for all 23 manifest entries. If any check fails, stop and download both files again. On success, continue below from the extracted directory.
 
 ## Try it with a greeting
 
