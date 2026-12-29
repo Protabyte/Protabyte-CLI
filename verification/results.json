@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0rc1",
+  "version": "0.1.0rc2",
   "conformance_assessed": false,
   "summary": {
     "official_total": 193,
@@ -46,14 +46,14 @@
     {
       "name": "ignore-schema-digest",
       "record": "schema-tampered",
-      "mutated_source_sha256": "9cf044889e148d88d3a522c1aca5fd7857a462ee65ae16fe33e0e2c42c626fbd",
+      "mutated_source_sha256": "140fe4e2021cdc3d38a62a299c42e479bf37bad9e76529a83c20e335d5fb3b04",
       "actual_verifier_exit": 1,
       "detected": true
     },
     {
       "name": "always-schema-valid",
       "record": "schemas/examples/case.invalid-answer-basis-not-stated.json",
-      "mutated_source_sha256": "635fe10aebadc044d3bf0dd7b199885db42718375a3abc5a28c3d1c6e11d26bb",
+      "mutated_source_sha256": "ebc4b38bb763c67bc6ff09692e3bb94a5302b6e26ecabd6c4639311b86e0f5e1",
       "actual_verifier_exit": 1,
       "detected": true
     }

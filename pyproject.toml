@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "protabyte-cli"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "Check a Protabyte draft, validate local records and inspect specifications."
 readme = "README.md"
 authors = [{ name = "Protabyte, LLC" }]

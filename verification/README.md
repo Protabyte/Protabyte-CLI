@@ -1,6 +1,6 @@
 # Verifying the source candidate
 
-The [results](results.json) summarize a new local run of the candidate on macOS with Python 3.12. The [provenance record](provenance.json) identifies the exact CLI, contract, verifier, expected outcomes and summary by SHA-256. Raw subprocess logs and historical reports are excluded.
+The [results](results.json) summarize a local run of 0.1.0rc2 against [public draft 2](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/858bae646a8e144967701f936f91577b6096cd83) on macOS with Python 3.12. The [provenance record](provenance.json) identifies the exact CLI, contract, verifier, expected outcomes and summary by SHA-256. Raw subprocess logs and historical reports are excluded.
 
 | Check | Observed result |
 | --- | ---: |
@@ -14,7 +14,7 @@ The [results](results.json) summarize a new local run of the candidate on macOS 
 
 ## How the checks work
 
-The [oracle](oracle.json) lists the expected outcomes derived from the published filenames. It expects 69 valid and 124 invalid records. The candidate updates only the digest binding the oracle to the edited contract. The fixture expectations, probe definitions and draft pins are unchanged.
+The [oracle](oracle.json) lists the expected outcomes derived from the published filenames. It expects 69 valid and 124 invalid records. Draft 2 adds `nothing-judged` to five result examples. Their digests, the draft commit, manifest digest and contract digest have been updated. The filenames, expected outcomes and 39 local probe definitions are unchanged. Before running the CLI, the verifier matches the full example list and each recorded digest to the pinned export.
 
 The verifier starts the CLI in a subprocess and compares its response, exit code and file digests with the expected values. For inspection it compares projected fields with the source record. The local probes cover malformed input, unsupported schemas, symlinks, manifest integrity and changes to the selected schema. The controls disable the schema digest check or force a valid result on temporary copies. Each must produce an observed mismatch.
 

@@ -1,8 +1,8 @@
 {
   "scope": "Independent contract-first CLI checks; fixture expectations derive exclusively from official manifest filenames, not from any validator or implementation. Source inspection of official fixture itself permitted only to derive exact inspect projection. No conformance verdict or semantic claim.",
-  "contract_sha256": "cf8f4234927ebfd5703481c7c26b79975517bd72371a987c9565facd83b6c013",
-  "manifest_sha256": "3bb335a2f2566ff5b022b6b45cec91766bab1bb81b79936c06ef75714abe3be8",
-  "draft_commit": "796b977cbb2a98748a2205a909eee4e9adcaa6d9",
+  "contract_sha256": "87b549163d3fe98bfed991fc01b88b15d6ee6d94a8d4fb3ccaf9e1549aad61ee",
+  "manifest_sha256": "d19cca0102bc2601c5be89cd6f999a96e9719bd0170a3ce6518e32a263f95e80",
+  "draft_commit": "858bae646a8e144967701f936f91577b6096cd83",
   "official_fixture_cases": [
     {
       "path": "schemas/examples/case.invalid-answer-basis-not-stated.json",
@@ -636,7 +636,7 @@
     },
     {
       "path": "schemas/examples/result.valid-about-a-run.json",
-      "sha256": "3e44e1d574b040126a8a992ffdee7e08d9593cf6fcc43a1f2a15e2b3bd367896",
+      "sha256": "a584677307c3d811f4b7b701fbde03a659f62f19447b682786cd6f3da2dea018",
       "kind": "result",
       "expected_exit": 0,
       "expected_status": "schema-valid"
@@ -664,28 +664,28 @@
     },
     {
       "path": "schemas/examples/result.valid-nothing-reviewed.json",
-      "sha256": "72202d944e1267c1c1c70b51eecf4158e20db129ac4f7979a4b440a45ddb9c88",
+      "sha256": "58dbfabc4a2b0dafb1a4451178a01924598005e77104d3280162f938ff25554a",
       "kind": "result",
       "expected_exit": 0,
       "expected_status": "schema-valid"
     },
     {
       "path": "schemas/examples/result.valid-subject-named-by-a-commit.json",
-      "sha256": "5ed02b613cc55af47665c0ee6f521f0046d48a25e67d64044ad53152465fd97b",
+      "sha256": "00264f98ec13ae44a552f63d3af239dc50a695ad27dfd0f7968ed3939541ec57",
       "kind": "result",
       "expected_exit": 0,
       "expected_status": "schema-valid"
     },
     {
       "path": "schemas/examples/result.valid-subject-record.json",
-      "sha256": "8815802d1a0dfe67a0ba3860e7ff2ea88143a86c893ac47fe02b9e6c32069bb4",
+      "sha256": "70962c66b3d271e9861db54f3d7a31e99c8c98b68a7be632dfdd7b2b28165585",
       "kind": "result",
       "expected_exit": 0,
       "expected_status": "schema-valid"
     },
     {
       "path": "schemas/examples/result.valid-with-members-a-reader-ignores.json",
-      "sha256": "1e21976d6e8179ffed5df274c3fed7a48127bee15343af1c9dadfa72e88c030a",
+      "sha256": "877123fc1cf90b218586d98fe96751938970d4f13d4c9fb07f7d34a40e1fb387",
       "kind": "result",
       "expected_exit": 0,
       "expected_status": "schema-valid"

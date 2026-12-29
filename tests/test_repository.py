@@ -19,6 +19,38 @@ def digest(relative_path):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_release_version_and_draft_pin(self):
+        from protabyte_cli import __version__
+        from protabyte_cli.cli import DRAFT_MANIFEST_SHA256
+
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+        verification = ROOT / "verification"
+        oracle = json.loads((verification / "oracle.json").read_bytes())
+        draft = json.loads((verification / "provenance.json").read_bytes())["draft"]
+        results = json.loads((verification / "results.json").read_bytes())
+        self.assertEqual(project["version"], __version__)
+        self.assertEqual(results["version"], __version__)
+        self.assertEqual(oracle["draft_commit"], draft["commit"])
+        self.assertEqual(oracle["manifest_sha256"], draft["manifest_sha256"])
+        self.assertEqual(DRAFT_MANIFEST_SHA256, draft["manifest_sha256"])
+        for name in ("README.md", "specification/CONTRACT.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn(draft["commit"], text)
+            self.assertIn(DRAFT_MANIFEST_SHA256, text)
+
+    def test_fixture_expectations_follow_published_names(self):
+        oracle = json.loads((ROOT / "verification/oracle.json").read_bytes())
+        for fixture in oracle["official_fixture_cases"]:
+            with self.subTest(path=fixture["path"]):
+                path = Path(fixture["path"])
+                self.assertEqual(path.parent.as_posix(), "schemas/examples")
+                kind, _, example = path.name.partition(".")
+                self.assertEqual(fixture["kind"], kind)
+                self.assertRegex(example, r"^(valid|invalid)-.+\.json$")
+                valid = example.startswith("valid-")
+                self.assertEqual(fixture["expected_exit"], 0 if valid else 1)
+                self.assertEqual(fixture["expected_status"], "schema-valid" if valid else "schema-invalid")
+
     def test_manifest_covers_all_tracked_files_once(self):
         if (ROOT / ".git").exists():
             names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)

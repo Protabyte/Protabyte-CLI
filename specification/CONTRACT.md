@@ -1,12 +1,14 @@
 # Protabyte CLI command contract
 
-This experimental CLI reads local files. It checks draft integrity and record structure. It does not run a specification, determine conformance, grant authority or accept evidence. The [public specification](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/796b977cbb2a98748a2205a909eee4e9adcaa6d9) defines the rules. This document describes the tool.
+This experimental CLI reads local files. It checks draft integrity and record structure. It does not run a specification, determine conformance, grant authority or accept evidence. The [public specification](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/858bae646a8e144967701f936f91577b6096cd83) defines the rules. This document describes the tool.
 
 ## Inputs and outputs
 
 Use Python 3.12 on a POSIX host with descriptor-relative filesystem access. Run `python -B -m protabyte_cli` from the source root with the arguments below. The CLI leaves the supplied draft and records untouched. It does not download schemas or resolve external references.
 
-The schema commands use public draft 1 at commit `796b977cbb2a98748a2205a909eee4e9adcaa6d9`. Its `MANIFEST.sha256` has SHA-256 `3bb335a2f2566ff5b022b6b45cec91766bab1bb81b79936c06ef75714abe3be8`.
+The schema commands use public draft 2 at commit `858bae646a8e144967701f936f91577b6096cd83`. Its `MANIFEST.sha256` has SHA-256 `d19cca0102bc2601c5be89cd6f999a96e9719bd0170a3ce6518e32a263f95e80`.
+
+Both schema commands require this exact manifest. They return exit code `2` if the manifest differs or the selected schema fails its digest check. This includes exports of Draft 1 and revisions with an updated manifest on `main`. The optional digest on `draft check` applies only to that command.
 
 A structured response is one JSON document followed by a newline. Each response includes `scope`, `status` and `conformance_assessed` set to `false`. Runtime errors have status `error` and a nonempty `message`. Argument errors may instead produce usage text on standard error.
 

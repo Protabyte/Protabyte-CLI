@@ -58,6 +58,13 @@ def verify_draft_bytes(draft):
     assert present==set(rows)|{'MANIFEST.sha256'}, 'draft is not exact export'
     for p,h in rows.items():
         assert sha_file(draft/p)==h, f'official source digest mismatch: {p}'
+    cases = O['official_fixture_cases']
+    examples = {p.relative_to(draft).as_posix() for p in (draft/'schemas/examples').glob('*.json')}
+    assert len(cases) == len(examples), 'unexpected number of official examples'
+    assert {case['path'] for case in cases} == examples, 'fixture inventory differs from draft'
+    for case in cases:
+        name = case['path']
+        assert rows[name] == case['sha256'], f'fixture digest differs from oracle: {name}'
     return rows
 
 def environment(trap, marker):

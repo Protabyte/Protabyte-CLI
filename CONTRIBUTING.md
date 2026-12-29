@@ -4,7 +4,7 @@ External contributions are not open yet. Keep examples synthetic and suitable fo
 
 ## Check a checkout
 
-Follow the [README](README.md) to activate the Python 3.12 environment and set `DRAFT` to an exact export of public draft 1. From the source root, run the quick checks first.
+Follow the [README](README.md) to activate the Python 3.12 environment and set `DRAFT` to an exact export of public draft 2. From the source root, run the quick checks first.
 
 ```sh
 python -m pip check

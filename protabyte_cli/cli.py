@@ -20,7 +20,8 @@ import stat
 import sys
 from typing import BinaryIO, Iterator
 
-DRAFT_MANIFEST_SHA256 = "3bb335a2f2566ff5b022b6b45cec91766bab1bb81b79936c06ef75714abe3be8"
+# The manifest binds all seven schema digests to public draft 2 (858bae6).
+DRAFT_MANIFEST_SHA256 = "d19cca0102bc2601c5be89cd6f999a96e9719bd0170a3ce6518e32a263f95e80"
 MANIFEST = "MANIFEST.sha256"
 SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 SCHEMA_PREFIX = "urn:protabyte:specification:release:0.1:schema:"

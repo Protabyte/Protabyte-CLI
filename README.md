@@ -1,31 +1,27 @@
 # Protabyte CLI
 
-Check a local copy of the [Protabyte Specification for Autonomous Systems](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/796b977cbb2a98748a2205a909eee4e9adcaa6d9), validate a JSON record against one of its seven schemas, or inspect the clauses of a specification.
+**Source candidate 0.1.0rc2 · Python 3.12 · POSIX**
 
-**[Source prerelease 0.1.0rc1](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc1) · Python 3.12 · POSIX.** Run it from source. The commands read local files, produce JSON and make no network requests. They never execute a specification. Every structured response includes `"conformance_assessed": false`.
+Check a local copy of [Specification public draft 2](https://github.com/Protabyte/Specification-for-Autonomous-Systems/releases/tag/public-draft-2), validate a JSON record against one of its seven schemas, or inspect a specification’s clauses. Commands read local files, return JSON and make no network requests. They never execute a specification. Every structured response includes `"conformance_assessed": false`.
 
-## Download and verify the source archive
+## Choosing a draft
 
-Save the [source archive](https://github.com/Protabyte/Protabyte-CLI/releases/download/0.1.0rc1/Protabyte-CLI-0.1.0rc1.tar.gz) and [SHA-256 checksum](https://github.com/Protabyte/Protabyte-CLI/releases/download/0.1.0rc1/Protabyte-CLI-0.1.0rc1.tar.gz.sha256) in the same empty directory, or run these commands there. GitHub’s automatic “Source code” downloads have different checksums.
+`spec validate` and `spec inspect` require the exact [Draft 2 snapshot](https://github.com/Protabyte/Specification-for-Autonomous-Systems/tree/858bae646a8e144967701f936f91577b6096cd83). The schemas have the same validation constraints as in Draft 1, but the schema files and manifest have different digests. The commands return exit code `2` if the manifest differs or the selected schema fails its digest check.
 
-```sh
-base=https://github.com/Protabyte/Protabyte-CLI/releases/download/0.1.0rc1
-curl -fLO "$base/Protabyte-CLI-0.1.0rc1.tar.gz" &&
-  curl -fLO "$base/Protabyte-CLI-0.1.0rc1.tar.gz.sha256"
-```
+For Draft 1 records and schemas, use [CLI 0.1.0rc1](https://github.com/Protabyte/Protabyte-CLI/releases/tag/0.1.0rc1). Both versions can check a local export with `draft check`. Supply the expected manifest digest for the draft you intend to check.
 
-The expected archive SHA-256 is `db5d4fd0d915086f077fd3a95ff0f293c123b14088b64894c354a618a816f4be`.
+## Verify the CLI source
 
-From that directory, check the archive before extracting it, then verify the files against the included manifest.
+If you received the source archive and checksum, save both in an empty directory and run the following commands there.
 
 ```sh
-shasum -a 256 -c Protabyte-CLI-0.1.0rc1.tar.gz.sha256 &&
-  tar -xzf Protabyte-CLI-0.1.0rc1.tar.gz &&
-  cd Protabyte-CLI-0.1.0rc1 &&
+shasum -a 256 -c Protabyte-CLI-0.1.0rc2.tar.gz.sha256 &&
+  tar -xzf Protabyte-CLI-0.1.0rc2.tar.gz &&
+  cd Protabyte-CLI-0.1.0rc2 &&
   shasum -a 256 -c manifest.sha256
 ```
 
-Expect `Protabyte-CLI-0.1.0rc1.tar.gz: OK` followed by `OK` for all 23 manifest entries. If any check fails, stop and download both files again. On success, continue below from the extracted directory.
+Expect `OK` for the archive and every listed file. Stop if a check fails. From a clean Git checkout, run just the last command.
 
 ## Try it with a greeting
 
@@ -43,15 +39,15 @@ python -m pip check
 python -B -m protabyte_cli --help
 ```
 
-### 2. Export public draft 1
+### 2. Export public draft 2
 
-Run the remaining commands in the same shell. The draft must contain only its manifest and 217 listed files. A Git checkout contains extra files, so export the exact commit into an empty directory. If you already have that export, set `DRAFT` to its physical path and skip this block.
+Run the remaining commands in the same shell. The draft must contain only its manifest and 217 listed files. A Git checkout contains extra files, so export the exact commit into an empty directory. If you already extracted the [verified Draft 2 archive](https://github.com/Protabyte/Specification-for-Autonomous-Systems/releases/tag/public-draft-2), set `DRAFT` to its physical directory and skip this block.
 
 ```sh
 WORK=$(mktemp -d)
 WORK=$(cd "$WORK" && pwd -P)
 DRAFT="$WORK/draft"
-PIN=796b977cbb2a98748a2205a909eee4e9adcaa6d9
+PIN=858bae646a8e144967701f936f91577b6096cd83
 git clone --no-checkout https://github.com/Protabyte/Specification-for-Autonomous-Systems.git "$WORK/source"
 git -C "$WORK/source" archive --format=tar --output="$WORK/draft.tar" "$PIN"
 mkdir "$DRAFT"
@@ -62,7 +58,7 @@ tar -xf "$WORK/draft.tar" -C "$DRAFT"
 
 ```sh
 python -B -m protabyte_cli draft check --draft "$DRAFT" \
-  --expected-manifest-sha256 3bb335a2f2566ff5b022b6b45cec91766bab1bb81b79936c06ef75714abe3be8
+  --expected-manifest-sha256 d19cca0102bc2601c5be89cd6f999a96e9719bd0170a3ce6518e32a263f95e80
 python -B -m protabyte_cli spec validate --draft "$DRAFT" \
   --schema specification examples/greeting.json
 python -B -m protabyte_cli spec inspect --draft "$DRAFT" examples/greeting.json

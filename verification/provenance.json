@@ -2,34 +2,34 @@
   "scope": "Local source candidate replay. Uses previously defined expectations. No conformance assessment.",
   "draft": {
     "repository": "https://github.com/Protabyte/Specification-for-Autonomous-Systems",
-    "commit": "796b977cbb2a98748a2205a909eee4e9adcaa6d9",
-    "manifest_sha256": "3bb335a2f2566ff5b022b6b45cec91766bab1bb81b79936c06ef75714abe3be8"
+    "commit": "858bae646a8e144967701f936f91577b6096cd83",
+    "manifest_sha256": "d19cca0102bc2601c5be89cd6f999a96e9719bd0170a3ce6518e32a263f95e80"
   },
   "contract": {
     "path": "specification/CONTRACT.md",
-    "sha256": "cf8f4234927ebfd5703481c7c26b79975517bd72371a987c9565facd83b6c013"
+    "sha256": "87b549163d3fe98bfed991fc01b88b15d6ee6d94a8d4fb3ccaf9e1549aad61ee"
   },
   "oracle": {
     "path": "verification/oracle.json",
-    "sha256": "20460b937ea59063a7f5062a7c17393aaa5e36ca95cfedbf7e4dd147ff29db3b"
+    "sha256": "7eed44ed9314d966b9e0fedee653475cbfa2b1c79820a517cfd44a6d02cd95e8"
   },
   "subject_sha256": {
-    "protabyte_cli/__init__.py": "375416d4ff1f7b58a8bd67bcb3c614909de0ed5bb35f1eeb41fde7ee223a7fb0",
+    "protabyte_cli/__init__.py": "d98b4fdd48773ca2bfb88fc7b8a822b6b827e1a9dcc06d3f8832de8e643194b2",
     "protabyte_cli/__main__.py": "6ce4f85968f037ddcf31a1b5015f67716340b2bc7d81649cbf4c680926dfbcb6",
-    "protabyte_cli/cli.py": "05d662b420c04f3d544207e945ba11714f87f5a6ea6c201d39a4a2e936339a51",
-    "pyproject.toml": "7550d93e778e0d4c9c69f75438ff2dcc15e81cc0d33698ccb76c455ac14ca1a2",
+    "protabyte_cli/cli.py": "015158665e7ee62840194d3a3ed7a0e2f09ab062029f47510f4b1609d8d9af0b",
+    "pyproject.toml": "559779cc4bcf0551ab7cb34d5624e46e56f7817f8d0ae78b1aea43ef01b4b851",
     "requirements.txt": "965176f11f4dd9f53b6465968060ff5fa0c51e7ef6b8ca69fdcd0754df442dcb",
     "MANIFEST.in": "26636ae7d85e9432875cd4e5e9d609785ec60601e945d4f1d89f22d69e5fa04a",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "NOTICE.md": "564a0bff0f7604065ffd8daea37211459e4d3c617de287a070aa230bea358c7d",
-    "README.md": "268b71fed01da581477526aae00e337ac044f5c1fff7a9e3b4c3b7356e2e0236"
+    "NOTICE.md": "d8dfbb91a2edfd5eb386b53e615af55968abb98f7209b998dd4567b4a9f72881",
+    "README.md": "9742f3dbfb35b64e3dae1cefbd317e017892e6dd7c6600d6b6915e9bb94f2387"
   },
   "harness_sha256": {
-    "verification/verify.py": "f73b5aa9d9042492e9650014ef259acffe38e5aeab61ef9437275c8cd1bcdb9e",
+    "verification/verify.py": "137e9597d1eb80c6236ac419f8a42ad1c47752d6931f9442dab59ef94623a977",
     "verification/run_controls.py": "3a9186276407c1feae58712d72a59dac212d037c64fe2bf81e2e3168fbf99933"
   },
   "result_sha256": {
-    "verification/results.json": "47683d70c4bb55a7d74c6999acd998ca7bb836669abbfc524d8da6e1c5dd9b58"
+    "verification/results.json": "476fc540b836d8cacc01a54c505db0a726a5e40ff7dd499cb79d7ca96b38f988"
   },
   "runtime": {
     "python": "3.12.16",
