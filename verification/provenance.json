@@ -1,0 +1,40 @@
+{
+  "scope": "Local source candidate replay. Uses previously defined expectations. No conformance assessment.",
+  "draft": {
+    "repository": "https://github.com/Protabyte/Specification-for-Autonomous-Systems",
+    "commit": "796b977cbb2a98748a2205a909eee4e9adcaa6d9",
+    "manifest_sha256": "3bb335a2f2566ff5b022b6b45cec91766bab1bb81b79936c06ef75714abe3be8"
+  },
+  "contract": {
+    "path": "specification/CONTRACT.md",
+    "sha256": "cf8f4234927ebfd5703481c7c26b79975517bd72371a987c9565facd83b6c013"
+  },
+  "oracle": {
+    "path": "verification/oracle.json",
+    "sha256": "20460b937ea59063a7f5062a7c17393aaa5e36ca95cfedbf7e4dd147ff29db3b"
+  },
+  "subject_sha256": {
+    "protabyte_cli/__init__.py": "375416d4ff1f7b58a8bd67bcb3c614909de0ed5bb35f1eeb41fde7ee223a7fb0",
+    "protabyte_cli/__main__.py": "6ce4f85968f037ddcf31a1b5015f67716340b2bc7d81649cbf4c680926dfbcb6",
+    "protabyte_cli/cli.py": "05d662b420c04f3d544207e945ba11714f87f5a6ea6c201d39a4a2e936339a51",
+    "pyproject.toml": "7550d93e778e0d4c9c69f75438ff2dcc15e81cc0d33698ccb76c455ac14ca1a2",
+    "requirements.txt": "965176f11f4dd9f53b6465968060ff5fa0c51e7ef6b8ca69fdcd0754df442dcb",
+    "MANIFEST.in": "26636ae7d85e9432875cd4e5e9d609785ec60601e945d4f1d89f22d69e5fa04a",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE.md": "564a0bff0f7604065ffd8daea37211459e4d3c617de287a070aa230bea358c7d",
+    "README.md": "ef0e6725f134659ba7a9184b04a7efbb9a4a4fbe3709d378a0cf3e68b79ed865"
+  },
+  "harness_sha256": {
+    "verification/verify.py": "f73b5aa9d9042492e9650014ef259acffe38e5aeab61ef9437275c8cd1bcdb9e",
+    "verification/run_controls.py": "3a9186276407c1feae58712d72a59dac212d037c64fe2bf81e2e3168fbf99933"
+  },
+  "result_sha256": {
+    "verification/results.json": "47683d70c4bb55a7d74c6999acd998ca7bb836669abbfc524d8da6e1c5dd9b58"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Darwin",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0"
+  }
+}

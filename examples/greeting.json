@@ -1,0 +1,20 @@
+{
+  "format": "ps-as/specification/0.1",
+  "id": "greeting",
+  "version": "1.0.0",
+  "observationPoints": [
+    { "id": "output", "description": "The first line written to standard output." }
+  ],
+  "clauses": [
+    {
+      "id": "G-1",
+      "level": "MUST",
+      "text": "With no arguments, the program must print Hello.",
+      "source": { "stated": "The greeting example defines the default message." },
+      "observable": "The first line reads Hello.",
+      "observationPoints": ["output"]
+    }
+  ],
+  "assumptions": [],
+  "exclusions": []
+}

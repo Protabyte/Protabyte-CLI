@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0rc1",
+  "conformance_assessed": false,
+  "summary": {
+    "official_total": 193,
+    "official_matched": 193,
+    "local_total": 39,
+    "local_matched": 39,
+    "inspect_subcases": 3,
+    "inspect_subcases_matched": 3
+  },
+  "records_by_schema": {
+    "case": {
+      "schema-valid": 6,
+      "schema-invalid": 10
+    },
+    "decision-record": {
+      "schema-valid": 6,
+      "schema-invalid": 13
+    },
+    "resolution-request": {
+      "schema-valid": 8,
+      "schema-invalid": 19
+    },
+    "result": {
+      "schema-valid": 8,
+      "schema-invalid": 28
+    },
+    "run-event": {
+      "schema-valid": 33,
+      "schema-invalid": 22
+    },
+    "specification": {
+      "schema-valid": 3,
+      "schema-invalid": 12
+    },
+    "suite": {
+      "schema-valid": 5,
+      "schema-invalid": 20
+    }
+  },
+  "verified_draft_entries": 217,
+  "draft_unchanged": true,
+  "instrumented_network_attempts": 0,
+  "negative_controls": [
+    {
+      "name": "ignore-schema-digest",
+      "record": "schema-tampered",
+      "mutated_source_sha256": "9cf044889e148d88d3a522c1aca5fd7857a462ee65ae16fe33e0e2c42c626fbd",
+      "actual_verifier_exit": 1,
+      "detected": true
+    },
+    {
+      "name": "always-schema-valid",
+      "record": "schemas/examples/case.invalid-answer-basis-not-stated.json",
+      "mutated_source_sha256": "635fe10aebadc044d3bf0dd7b199885db42718375a3abc5a28c3d1c6e11d26bb",
+      "actual_verifier_exit": 1,
+      "detected": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protabyte-cli"
+version = "0.1.0rc1"
+description = "Check a Protabyte draft, validate local records and inspect specifications."
+readme = "README.md"
+authors = [{ name = "Protabyte, LLC" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md"]
+classifiers = ["Development Status :: 3 - Alpha", "Private :: Do Not Upload"]
+requires-python = ">=3.12,<3.13"
+dependencies = ["jsonschema==4.26.0", "referencing==0.37.0"]
+
+[project.scripts]
+protabyte = "protabyte_cli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["protabyte_cli*"]

@@ -1,0 +1,7 @@
+# Include the source walkthrough and its pinned, portable verification inputs.
+include .gitattributes .gitignore CONTRIBUTING.md SECURITY.md
+include LICENSE NOTICE.md README.md MANIFEST.in manifest.sha256 requirements.txt
+include examples/greeting.json specification/CONTRACT.md tests/test_repository.py
+include verification/README.md verification/oracle.json verification/oracle.sha256
+include verification/provenance.json verification/results.json
+include verification/verify.py verification/run_controls.py
